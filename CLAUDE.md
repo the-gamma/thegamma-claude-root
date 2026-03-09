@@ -2,21 +2,41 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Root Repository
+
+`C:\Tomas\Public\the-gamma\` is a git repository that tracks only this `CLAUDE.md` and `.gitignore`.
+All subdirectories are excluded from this repo — each active project has its own git repository.
+This top-level repo exists purely to hold this orientation document.
+
 ## What This Is
 
-This folder contains nine sub-projects that together form **The Gamma** data visualization platform. The goal is to migrate these from legacy Azure Web Apps hosting to a new hosting model and update to modern .NET.
+This folder contains sub-projects that together form **The Gamma** data visualization platform.
+**Migration is complete (Feb 2026):** all active services have been consolidated into `thegamma-unified/`,
+a single .NET 9 / Giraffe application deployed on Hostim. The legacy subdirectories are kept for
+reference but are no longer deployed.
+
+### Active Projects
 
 | Project | URL | Tech | Role |
 |---------|-----|------|------|
-| `gallery-csv-service/` | gallery-csv-service.azurewebsites.net | F# / Suave / .NET Framework 4.6 | REST API for CSV upload, caching, and querying with a pivot transformation engine |
-| `gallery-snippet-service/` | thegamma-snippets.azurewebsites.net | F# / Suave / .NET Framework 4.5.2 | REST API for snippet CRUD — stores visualization snippets in Azure Blob Storage |
-| `gallery-web/` | gallery.thegamma.net | F# / Suave / .NET Framework 4.5.2 | Web gallery UI for creating, viewing, and sharing data visualizations |
-| `govuk-expenditure-service/` | govuk-expenditure.azurewebsites.net | F# / Suave / .NET Framework 4.x | UK Government expenditure data provider (CSV data from local files) |
-| `govuk-service/` | (Azure Web App) | F# / Suave / .NET Framework 4.x | UK Government data: air quality + road traffic (SQL Server backend) |
-| `thegamma-logging/` | thegamma-logs.azurewebsites.net | F# / Suave / .NET Framework 4.x | Logging service — receives POST logs, writes to Azure Blob append blobs |
-| `thegamma-services/` | thegamma-services.azurewebsites.net | F# / Suave / .NET Framework 4.x | Multi-service host: worldbank, olympics, pivot proxy, smlouvy, adventure, minimal |
-| `the-gamma.github.io/` | thegamma.net | Jekyll / GitHub Pages | Static documentation and project homepage |
-| `turing-web/` | turing.thegamma.net | Node.js / Express | Demo/report platform for The Gamma visualizations (essentially static) |
+| `thegamma-unified/` | gallery.thegamma.net, services.thegamma.net, rio2016.thegamma.net | F# / Giraffe / .NET 9 | **The active project.** Consolidates all 6 legacy F# services into one app. See its own CLAUDE.md for full details. |
+| `the-gamma.github.io/` | thegamma.net | Jekyll / GitHub Pages | Static documentation and project homepage. Deployed automatically on push to master. |
+| `turing-web/` | turing.thegamma.net | Static / GitHub Pages | Demo/report platform. Migrated to GitHub Pages (Feb 2026); served from the-gamma.github.io repo. |
+
+### Legacy Subdirectories (archived, not deployed)
+
+| Project | Original URL | Tech | Notes |
+|---------|-------------|------|-------|
+| `gallery-csv-service/` | gallery-csv-service.azurewebsites.net | F# / Suave / .NET 4.6 | Ported into thegamma-unified/CsvService |
+| `gallery-snippet-service/` | thegamma-snippets.azurewebsites.net | F# / Suave / .NET 4.5.2 | Ported into thegamma-unified/SnippetService |
+| `gallery-web/` | gallery.thegamma.net | F# / Suave / .NET 4.5.2 | Ported into thegamma-unified/Gallery |
+| `govuk-expenditure-service/` | govuk-expenditure.azurewebsites.net | F# / Suave / .NET 4.x | Ported into thegamma-unified/Expenditure |
+| `govuk-service/` | (Azure Web App) | F# / Suave / .NET 4.x | Dropped — SQL Server backend, not currently used |
+| `thegamma-logging/` | thegamma-logs.azurewebsites.net | F# / Suave / .NET 4.x | Ported into thegamma-unified/Logging |
+| `thegamma-services/` | thegamma-services.azurewebsites.net | F# / Suave / .NET 4.x | Ported into thegamma-unified/Services |
+| `thegamma-olympics-web/` | rio2016.thegamma.net | F# / Suave / .NET 4.x | Ported into thegamma-unified/Olympics |
+| `drwho-workyard/` | — | Cypher / scratch | Scratch directory used to develop the DrWho service; data copied to thegamma-unified |
+| `graph-service/` | — | Node.js / Neo4j | Original DrWho graph service; replaced by thegamma-unified/Services/DrWho |
 
 ## Architecture & Data Flow
 
