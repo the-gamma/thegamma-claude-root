@@ -22,4 +22,11 @@ clone_if_missing thegamma-unified      https://github.com/the-gamma/thegamma-uni
 clone_if_missing the-gamma.github.io   https://github.com/the-gamma/the-gamma.github.io.git
 clone_if_missing turing-web            https://github.com/the-gamma/turing-web.git
 
+if [ -f thegamma-data.zip ]; then
+  echo "  Extracting thegamma-data.zip (skipping existing files)..."
+  unzip -n thegamma-data.zip
+else
+  echo "  thegamma-data.zip not found, skipping data extraction"
+fi
+
 echo "Done."
