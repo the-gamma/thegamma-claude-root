@@ -22,6 +22,39 @@ reference but are no longer deployed.
 | `thegamma-unified/` | gallery.thegamma.net, services.thegamma.net, rio2016.thegamma.net | F# / Giraffe / .NET 9 | **The active project.** Consolidates all 6 legacy F# services into one app. See its own CLAUDE.md for full details. |
 | `the-gamma.github.io/` | thegamma.net | Jekyll / GitHub Pages | Static documentation and project homepage. Deployed automatically on push to master. |
 | `turing-web/` | turing.thegamma.net | Static / GitHub Pages | Demo/report platform. Migrated to GitHub Pages (Feb 2026); served from the-gamma.github.io repo. |
+| `thegamma-script/` | — | F# / Fable / Rollup | The Gamma JS client library. Implements the REST type provider protocol (member navigation, pivot DSL, data retrieval). |
+
+### thegamma-script: JS Client Library
+
+`thegamma-script/` is F# compiled to JavaScript via **Fable**, bundled with Rollup + Babel.
+It implements The Gamma type provider system — code completion, member navigation, and data retrieval in the browser.
+
+**Key source files:**
+
+| File | Purpose |
+|------|---------|
+| `src/thegamma/providers/rest.fs` | Core REST type provider — `Member` JSON parsing, URL building, trace accumulation |
+| `src/libraries/common.fs` | HTTP layer — XHR-based `Http.Request(meth, url, ?data, ?cookies)` |
+| `src/thegamma/codegen/runtime.fs` | Data retrieval — `RuntimeContext` (POST /data) and `PivotContext` (GET with DSL URL) |
+| `src/thegamma/providers/pivot.fs` | Pivot transform DSL — `Transform.toUrl` compiles operations into URL query strings |
+
+**REST type provider protocol** — each navigation step returns a JSON array of `Member` objects:
+- `name` — display name
+- `returns.kind` — `"nested"` (follow endpoint for more members), `"primitive"` (POST trace to get data), `"provider"` (instantiate new provider)
+- `returns.endpoint` — URL to call next
+- `trace` — `["key=value", ...]` strings accumulated through navigation; sent as `X-Cookie` header on GET, or as POST body for data
+
+**Pivot protocol** (used by `/services/pdata/olympics` and CSV-based providers) — separate from REST:
+- Operations compiled into `$`-separated URL query string by `Transform.toUrl`
+- Example: `groupby(Athlete,key,sum Gold)$sort(Gold desc)$take(10)$series(Athlete,Gold)`
+- Key ops: `groupby`, `sort`, `take`, `skip`, `filter`, `series`
+
+**Build:**
+```bash
+cd thegamma-script
+npm install
+npm run build    # Rollup + Babel -> dist/
+```
 
 ### Legacy Subdirectories (archived, not deployed)
 

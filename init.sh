@@ -21,6 +21,7 @@ echo "Initialising The Gamma workspace..."
 clone_if_missing thegamma-unified      https://github.com/the-gamma/thegamma-unified.git
 clone_if_missing the-gamma.github.io   https://github.com/the-gamma/the-gamma.github.io.git
 clone_if_missing turing-web            https://github.com/the-gamma/turing-web.git
+clone_if_missing thegamma-script       https://github.com/the-gamma/thegamma-script.git
 
 if [ -f thegamma-data.zip ]; then
   echo "  Extracting thegamma-data.zip (skipping existing files)..."
